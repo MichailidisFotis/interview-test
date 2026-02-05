@@ -1,0 +1,125 @@
+@if(error) {
+  <p-messages  severity="error">
+    <ng-template pTemplate>
+      <i class="pi pi-times" style="color: red"></i>
+      <div class="ml-2"> {{errMessage}}</div>
+  </ng-template>
+</p-messages>
+}
+
+@if(successful) {
+  <p-messages severity="success">
+    <ng-template pTemplate>
+      <i class="pi pi-check" style="color: greenyellow"></i>
+      <div class="ml-2"> {{successMessage}}</div>
+  </ng-template>
+</p-messages>
+}
+
+
+
+<form #registerForm="ngForm" (ngSubmit)="submit(registerForm)">
+
+  <h2>Register new user</h2>
+
+  <label>
+    Name *
+    <input type="text" name="name" [(ngModel)]="model.name" required>
+  </label>
+
+  <label>
+    Surname *
+    <input type="text" name="surname" [(ngModel)]="model.surname" required>
+  </label>
+
+  <label>
+    Gender *
+    <select name="gender" [(ngModel)]="model.gender" required>
+      <option value="">Select</option>
+      <option value="M">M</option>
+      <option value="F">F</option>
+    </select>
+  </label>
+
+  <label>
+    Birthdate *
+    <input type="date" name="birthdate" [(ngModel)]="model.birthdate" required>
+  </label>
+
+  <button type="button" (click)="showAddresses = !showAddresses">
+    ➕ Add addresses
+  </button>
+
+
+
+
+  <div *ngIf="showAddresses">
+
+    <h3>Home Addresses</h3>
+
+    <div *ngFor="let addr of model.homeAddresses; let i = index">
+
+      <label>
+        Road
+        <input type="text" name="homeRoad{{i}}" [(ngModel)]="addr.road">
+      </label>
+
+      <label>
+        Number
+        <input type="number" name="homeNumber{{i}}" [(ngModel)]="addr.number">
+      </label>
+
+      <label>
+        City
+        <input type="text" name="homeCity{{i}}" [(ngModel)]="addr.city">
+      </label>
+
+      <button type="button" (click)="removeHomeAddress(i)">
+        ❌ Remove
+      </button>
+
+      <hr>
+    </div>
+
+    <button type="button" (click)="addHomeAddress()">
+      ➕ Add Home Address
+    </button>
+
+
+
+
+    <h3>Work Addresses</h3>
+
+    <div *ngFor="let addr of model.workAddresses; let i = index">
+
+      <label>
+        Road
+        <input type="text" name="workRoad{{i}}" [(ngModel)]="addr.road">
+      </label>
+
+      <label>
+        Number
+        <input type="number" name="workNumber{{i}}" [(ngModel)]="addr.number">
+      </label>
+
+      <label>
+        City
+        <input type="text" name="workCity{{i}}" [(ngModel)]="addr.city">
+      </label>
+
+      <button type="button" (click)="removeWorkAddress(i)">
+        ❌ Remove
+      </button>
+
+      <hr>
+    </div>
+
+    <button type="button" (click)="addWorkAddress()">
+      ➕ Add Work Address
+    </button>
+
+  </div>
+
+  <button type="submit">Register</button>
+
+</form>

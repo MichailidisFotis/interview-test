@@ -1,0 +1,28 @@
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+}
+
+.clickable {
+  cursor: pointer;
+  color: #353536;
+}
+
+.clickable:hover {
+  text-decoration: underline;
+}
+
+.user-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.user-details .details {
+  flex: 1;
+}
